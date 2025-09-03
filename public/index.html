@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Twilio Flow History Viewer</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><i class="fas fa-project-diagram"></i> Twilio Flow History Viewer</h1>
+            <p>Studio Flows の実行履歴をリアルタイムで確認</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Flow Selection -->
+            <div class="section">
+                <h2><i class="fas fa-list"></i> フロー一覧</h2>
+                <div class="flow-list" id="flowList">
+                    <div class="loading">フローを読み込み中...</div>
+                </div>
+            </div>
+
+            <!-- Execution History -->
+            <div class="section">
+                <h2><i class="fas fa-history"></i> 実行履歴</h2>
+                <div class="execution-controls">
+                    <select id="flowSelector" class="flow-selector">
+                        <option value="">フローを選択してください</option>
+                    </select>
+                    <button id="refreshBtn" class="btn btn-primary">
+                        <i class="fas fa-sync-alt"></i> 更新
+                    </button>
+                    <button id="autoRefreshBtn" class="btn btn-secondary">
+                        <i class="fas fa-play"></i> 自動更新開始
+                    </button>
+                </div>
+                <div class="execution-list" id="executionList">
+                    <div class="empty-state">フローを選択して実行履歴を表示してください</div>
+                </div>
+            </div>
+
+            <!-- Functions Logs -->
+            <div class="section">
+                <h2><i class="fas fa-code"></i> Functions ログ</h2>
+                <div class="function-controls">
+                    <button id="loadFunctionsBtn" class="btn btn-primary">
+                        <i class="fas fa-download"></i> Functions 読み込み
+                    </button>
+                    <button id="refreshFunctionsBtn" class="btn btn-secondary" disabled>
+                        <i class="fas fa-sync-alt"></i> ログ更新
+                    </button>
+                </div>
+                <div class="function-list" id="functionList">
+                    <div class="empty-state">Functions を読み込んでください</div>
+                </div>
+            </div>
+
+            <!-- Execution Details Modal -->
+            <div id="executionModal" class="modal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3 id="modalTitle">実行詳細</h3>
+                        <span class="close">&times;</span>
+                    </div>
+                    <div class="modal-body" id="modalBody">
+                        <!-- Execution details will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p>&copy; 2024 Twilio Flow History Viewer</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
