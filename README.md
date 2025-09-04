@@ -1,160 +1,173 @@
 # Twilio Flow History Viewer
 
-Twilio Studio Flows の実行履歴をリアルタイムで確認できるWebアプリケーションです。
+Twilio Studio Flows の実行履歴と Functions のログを一元管理できるWebアプリケーションです。
 
-## 機能
+## 🚀 機能
 
-- 🚀 **フロー一覧表示**: アカウント内のすべてのStudio Flowsを表示
-- 📊 **実行履歴表示**: 選択したフローの実行履歴を詳細表示
-- 🔄 **リアルタイム更新**: 自動更新機能で最新の実行状況を確認
-- 📱 **レスポンシブデザイン**: モバイル・デスクトップ両対応
-- 🎨 **モダンUI**: 美しく使いやすいインターフェース
+### ✨ Studio Flows
+- **フロー一覧表示**: アカウント内の全てのStudio Flowsを表示
+- **実行履歴**: 選択したフローの実行履歴をリアルタイムで確認
+- **詳細情報**: 各実行の詳細情報をモーダルで表示
+- **自動更新**: 定期的な自動更新機能
 
-## セットアップ
+### 🔧 Functions
+- **動的検索**: 全てのServerless ServicesからFunctionsを自動検出
+- **包括的表示**: 特定のService SIDに限定せず、全Functionsを表示
+- **ログ表示**: Classic Functionsの詳細情報とログを表示
+- **リアルタイム監視**: 最新のFunctions情報を取得
 
-### 前提条件
+### 📊 ログ管理
+- **サーバーログ**: 全てのAPI処理ログをブラウザコンソールで確認
+- **タイムスタンプ**: 各ログに正確なタイムスタンプを付与
+- **エラーハンドリング**: 詳細なエラー情報とデバッグログ
+
+## 🛠️ 技術スタック
+
+- **Backend**: Node.js + Express.js
+- **Frontend**: Vanilla JavaScript + HTML5 + CSS3
+- **Twilio SDK**: twilio-node v4.19.0
+- **開発環境**: Nodemon (自動サーバー再起動)
+
+## 📋 必要条件
 
 - Node.js (v14以上)
-- npm または yarn
-- Twilioアカウント（Account SID と Auth Token）
+- Twilio アカウント
+- Twilio Account SID
+- Twilio Auth Token
 
-### 1. 依存関係のインストール
+## 🚀 セットアップ
 
+### 1. リポジトリのクローン
+```bash
+git clone <repository-url>
+cd ueki
+```
+
+### 2. 依存関係のインストール
 ```bash
 npm install
 ```
 
-### 2. 環境変数の設定
-
-`.env` ファイルを作成し、以下の内容を設定してください：
-
+### 3. 環境変数の設定
+`.env`ファイルを作成し、Twilio認証情報を設定：
 ```env
-# Twilio Account Credentials
 TWILIO_ACCOUNT_SID=your_account_sid_here
 TWILIO_AUTH_TOKEN=your_auth_token_here
-
-# Server Configuration
 PORT=3000
 NODE_ENV=development
 ```
 
-**重要**: `.env` ファイルは `.gitignore` に追加して、認証情報をGitにコミットしないでください。
-
-### 3. アプリケーションの起動
-
+### 4. サーバーの起動
 ```bash
-# 開発モード（nodemon使用）
+# 開発モード（自動再起動）
 npm run dev
 
 # 本番モード
 npm start
 ```
 
-アプリケーションは `http://localhost:3000` で起動します。
-
-## 使用方法
-
-1. **フロー選択**: 左側のフロー一覧から確認したいフローをクリック
-2. **履歴表示**: 選択したフローの実行履歴が右側に表示されます
-3. **詳細確認**: 実行履歴の項目をクリックすると詳細モーダルが表示されます
-4. **自動更新**: 「自動更新開始」ボタンで10秒間隔での自動更新が可能
-
-## API エンドポイント
-
-### フロー一覧取得
+### 5. ブラウザでアクセス
 ```
-GET /api/flows
+http://localhost:3000
 ```
 
-### フロー実行履歴取得
-```
-GET /api/flows/{flowSid}/executions?limit=50&pageSize=20
-```
+## 📖 使用方法
 
-### 実行詳細取得
-```
-GET /api/executions/{executionSid}
-```
+### Studio Flows の確認
+1. **フロー一覧**セクションで利用可能なFlowsを確認
+2. **実行履歴**セクションでフローを選択
+3. **更新**ボタンで最新の実行履歴を取得
+4. **自動更新開始**でリアルタイム監視を開始
 
-### ヘルスチェック
-```
-GET /api/health
-```
-
-## 技術スタック
-
-- **バックエンド**: Node.js, Express.js
-- **フロントエンド**: Vanilla JavaScript, HTML5, CSS3
-- **Twilio SDK**: twilio-node
-- **スタイリング**: CSS Grid, Flexbox, CSS Variables
-- **アイコン**: Font Awesome
-
-## セキュリティ
-
-- CORS設定済み
-- 環境変数による認証情報管理
-- 入力値の適切なサニタイゼーション
-
-## トラブルシューティング
-
-### よくある問題
-
-1. **フローが表示されない**
-   - Twilio認証情報が正しく設定されているか確認
-   - アカウントにStudio Flowsが存在するか確認
-
-2. **実行履歴が取得できない**
-   - 選択したフローが正しく選択されているか確認
-   - Twilio APIの制限に達していないか確認
-
-3. **エラーが発生する**
-   - ブラウザのコンソールでエラーメッセージを確認
-   - サーバーのログを確認
+### Functions の確認
+1. **Functions ログ**セクションで**Functions 読み込み**ボタンをクリック
+2. 全てのFunctionsが表示される
+3. 個別のFunctionをクリックして詳細情報を表示
 
 ### ログの確認
+1. **ブラウザの管理者ツール**（F12）を開く
+2. **Console**タブでサーバーサイドのログを確認
+3. Functions APIとログAPIの実行時に詳細ログが表示
 
+## 🔍 API エンドポイント
+
+### Studio Flows
+- `GET /api/flows` - 全Flowsの一覧
+- `GET /api/flows/:flowSid/executions` - 特定フローの実行履歴
+- `GET /api/executions/:executionSid` - 実行詳細
+
+### Functions
+- `GET /api/functions` - 全Functionsの一覧
+- `GET /api/functions/:functionSid/logs` - Functionログ
+
+## 🎨 UI/UX の特徴
+
+- **レスポンシブデザイン**: モバイル・デスクトップ両対応
+- **モダンなインターフェース**: 直感的で使いやすいUI
+- **リアルタイム更新**: 自動更新機能で最新情報を表示
+- **エラー表示**: 分かりやすいエラーメッセージ
+- **ローディング状態**: 処理中の状態を視覚的に表示
+
+## 🔧 開発・デバッグ
+
+### ログの確認
+- **サーバーサイド**: ターミナルでリアルタイムログを確認
+- **フロントエンド**: ブラウザのコンソールでAPIログを確認
+
+### エラーハンドリング
+- 詳細なエラーメッセージとスタックトレース
+- フォールバック機能で複数のAPIパスを試行
+- ユーザーフレンドリーなエラー表示
+
+### 自動再起動
 ```bash
-# サーバーログの確認
-npm start
-
-# 開発モードでのログ確認
+# 開発中は nodemon が自動でサーバーを再起動
 npm run dev
 ```
 
-## カスタマイズ
+## 🚨 トラブルシューティング
 
-### 自動更新間隔の変更
+### よくある問題
 
-`public/script.js` の `startAutoRefresh()` メソッド内の値を変更：
-
-```javascript
-// 現在: 10秒間隔
-setInterval(() => {
-    // ...
-}, 10000);
-
-// 例: 30秒間隔に変更
-setInterval(() => {
-    // ...
-}, 30000);
+#### 1. ポートが既に使用中
+```bash
+pkill -f "node server.js"
+npm run dev
 ```
 
-### 表示件数の変更
+#### 2. Twilio認証エラー
+- `.env`ファイルの認証情報を確認
+- Account SIDとAuth Tokenが正しいか確認
 
-`public/script.js` の `loadExecutions()` メソッド内のクエリパラメータを変更：
+#### 3. Functionsが表示されない
+- ブラウザのコンソールでログを確認
+- TwilioアカウントにFunctionsが存在するか確認
 
-```javascript
-// 現在: 100件
-const response = await fetch(`/api/flows/${this.selectedFlow}/executions?limit=100`);
+#### 4. モーダルが表示されない
+- ブラウザのコンソールでエラーを確認
+- HTMLの要素IDが正しく設定されているか確認
 
-// 例: 50件に変更
-const response = await fetch(`/api/flows/${this.selectedFlow}/executions?limit=50`);
-```
+## 📝 更新履歴
 
-## ライセンス
+- **v1.0.0**: 初期リリース
+  - Studio Flows実行履歴表示
+  - Functions一覧表示
+  - リアルタイム更新機能
+  - サーバーログ表示機能
+
+## 🤝 貢献
+
+バグ報告や機能要望は、GitHubのIssuesでお知らせください。
+
+## 📄 ライセンス
 
 MIT License
 
-## サポート
+## 🙏 謝辞
 
-問題が発生した場合や質問がある場合は、GitHubのIssuesページで報告してください。
+- Twilio チーム - 素晴らしいAPIとSDKの提供
+- オープンソースコミュニティ - 使用しているライブラリの開発者
+
+---
+
+**注意**: このアプリケーションは開発・テスト目的で作成されています。本番環境での使用前に、セキュリティとパフォーマンスの検証を行ってください。
